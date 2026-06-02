@@ -1,0 +1,218 @@
+/* 1. IMPORTACIÓN DE LA FUENTE */
+@import url('https://fonts.googleapis.com/css2?family=Chau+Philomene+One:ital@0;1&display=swap');
+
+/* 2. VARIABLES DE COLOR DEL PROYECTO */
+:root {
+    --rojo-cabanita: #dc3545;
+    --rojo-oscuro: #bd2130;
+    --oscuro-principal: #1a1a1a;
+    --blanco-puro: #ffffff;
+    --gris-claro: #f8f9fa;
+    --fuente-principal: 'Chau Philomene One', sans-serif;
+}
+
+/* 3. CONTROL TOTAL DE LA TIPOGRAFÍA Y COLORES BASE */
+/* Forzamos a que TODO el sitio web use tu fuente, ignorando la de Bootstrap */
+* {
+    font-family: var(--fuente-principal) !important;
+}
+
+.header {
+    /* 1. Cambiamos el fondo a negro absoluto (puedes usar #000000 o #1a1a1a) */
+    background-color: #000000 !important; 
+    
+    /* 2. Ajustamos la sombra para que se note sobre el fondo negro de la web */
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.05); 
+    
+    /* Asegura que el header siempre se quede por encima de la foto de fondo */
+    z-index: 1030; 
+}
+
+/* ========================================== */
+/* 1. CONFIGURACIÓN GLOBAL DEL FONDO NEGRO     */
+/* ========================================== */
+body {
+    background-color: #000000 !important; /* Fondo general de la web negro */
+    color: #ffffff !important;            /* Texto general en blanco para que contraste */
+}
+
+/* Forzar que los títulos principales no se pierdan en la oscuridad */
+h1, h2, h3, h4, h5, h6, .display-5 {
+    color: #ffffff !important;
+}
+
+/* Modificar la sección que tiene la clase bg-light para que no sea gris clara */
+.bg-light {
+    background-color: #000000 !important; /* Un negro ligeramente más suave para romper la monotonía */
+}
+
+
+/* ========================================== */
+/* 2. TARJETAS DE PROMOCIONES (COLOR BLANCO)  */
+/* ========================================== */
+/* Buscamos la etiqueta figure que usamos en las promociones */
+figure.card {
+    background-color: #ffffff !important; /* Fondo blanco para las promos */
+    border: none !important;
+}
+
+/* Forzamos a que el texto dentro de las tarjetas de promociones sea oscuro para que se lea bien */
+figure.card h3,
+figure.card .card-text,
+figure.card .text-muted {
+    color: #1a1a1a !important; 
+}
+
+
+/* ========================================== */
+/* 3. TARJETAS DE COMENTARIOS (COLOR #460D0D)  */
+/* ========================================== */
+/* Buscamos la etiqueta blockquote que usamos en los comentarios de clientes */
+blockquote.card {
+    background-color: #460D0D !important; /* Color rojizo oscuro personalizado */
+}
+
+/* Ajustamos el texto de los comentarios a blanco para que resalte sobre el fondo rojizo */
+blockquote.card .card-text {
+    color: #ECECEC !important;
+    font-style: italic; /* Mantiene el estilo de cita */
+}
+
+/* Ajustamos el autor del comentario (footer) para que se lea perfectamente */
+blockquote.card .blockquote-footer {
+    color: #ED1C24!important; /* Un tono crema/rosado claro que combina genial con el fondo */
+}
+blockquote.card .blockquote-footer small {
+    color: #836262 !important; /* El cargo o subtítulo un poco más suave */
+}
+
+.title-red {
+    color: var(--rojo-cabanita) !important;
+}
+
+/* 4. CORRECCIÓN DE NAVEGACIÓN (Evita el azul/celeste de Bootstrap) */
+.nav-link {
+    color: var(--oscuro-principal) !important;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover, 
+.nav-link.active {
+    color: var(--rojo-cabanita) !important;
+}
+
+/* 5. BOTÓN DE LA CABAÑITA (Pisando los estilos por defecto) */
+.btn-cabanita {
+    background-color: var(--rojo-cabanita) !important;
+    color: var(--blanco-puro) !important;
+    border: none !important;
+    padding: 10px 24px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-cabanita:hover {
+    background-color: var(--rojo-oscuro) !important;
+    color: var(--blanco-puro) !important;
+}
+
+/* 6. CORRECCIÓN DEL ACORDEÓN DE BOOTSTRAP (Para que no se ponga azul al hacer click) */
+.accordion-button {
+    color: var(--oscuro-principal) !important;
+    background-color: var(--blanco-puro) !important;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: rgba(134, 220, 53, 0.1) !important; /* Fondo rojo sutil cuando se abre */
+    color: var(--rojo-cabanita) !important;
+    box-shadow: none !important;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important; /* Brillo sutil rojo, no azul */
+}
+
+/* 7. ELEMENTOS DE IDENTIDAD (Círculos, iconos y líneas) */
+.card-icon-container, .beneficios-icon-circle, .info-icon {
+    font-size: 2rem;
+    background-color: rgba(220, 53, 69, 0.1) !important;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.value-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px dashed #ccc;
+}
+
+.value-dot {
+    flex-grow: 1;
+    border-bottom: 2px dotted #cccccc;
+    margin: 0 15px;
+}
+
+/* 8. FOOTER PERSONALIZADO */
+.footer {
+    background-color: var(--oscuro-principal) !important;
+}
+
+.f-logo-title {
+    color: var(--rojo-cabanita) !important;
+}
+
+.social-icon-circle {
+    width: 40px;
+    height: 40px;
+    background-color: #333 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-right: 10px;
+    transition: background-color 0.3s;
+}
+
+.social-icon-circle svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--blanco-puro) !important;
+}
+
+.hero-nosotros {
+    /* El degradado oscuro y la ruta de tu foto */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                      url('./imagenes/FONDOINDEX.png'); 
+    
+    /* CONTROL ABSOLUTO DEL ESPACIO */
+    background-size: cover;        /* Fuerza a la imagen a cubrir el 100% de la sección sin deformarse */
+    background-position: center;   /* Centra la foto para que lo más importante quede al medio */
+    background-repeat: no-repeat;  /* Evita que la foto se duplique en pantallas grandes */
+    
+    width: 100%;                   /* Asegura que ocupe todo el ancho disponible */
+    padding: 0 !important;         /* Limpiamos márgenes que puedan empujar la imagen hacia adentro */
+}
+
+header.text-center.mb-5.d{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                      url('./imagenes/FONDOMENÚ.png'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Agregamos un relleno interno para que el texto no toque los bordes del fondo */
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+html {
+    scroll-behavior: smooth; /* Hace que la página se deslice suavemente */
+    scroll-padding-top: 140px; /* Evita que el header tape los títulos al hacer click */
+}
